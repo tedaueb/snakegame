@@ -8,8 +8,8 @@
   <style>
     :root {
       color-scheme: dark;
-      font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
-      background: #101812;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "SF Pro Rounded", system-ui, sans-serif;
+      background: #0a0e0d;
       color: #f0f5e9;
       font-synthesis: none;
     }
@@ -23,12 +23,13 @@
       place-items: center;
       padding: 24px;
       background:
-        radial-gradient(ellipse at 50% 30%, #1c3323 0%, transparent 58%),
-        #101812;
+        radial-gradient(ellipse at 50% -20%, #1a4d2e 0%, transparent 60%),
+        linear-gradient(135deg, #0a0e0d 0%, #0f1812 100%);
     }
 
     .game {
       width: min(100%, 560px);
+      filter: drop-shadow(0 20px 60px #00000080);
     }
 
     header {
@@ -36,60 +37,91 @@
       justify-content: space-between;
       align-items: end;
       gap: 16px;
-      margin-bottom: 18px;
+      margin-bottom: 24px;
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(2rem, 8vw, 3.2rem);
+      font-size: clamp(2.2rem, 8vw, 3.5rem);
       line-height: 1;
-      letter-spacing: -0.07em;
+      letter-spacing: -0.08em;
+      font-weight: 800;
+      background: linear-gradient(135deg, #a9ed76 0%, #70c85d 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
     .eyebrow {
-      margin: 0 0 7px;
-      color: #a4bc9a;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.16em;
+      margin: 0 0 8px;
+      color: #70c85d;
+      font-size: 0.75rem;
+      font-weight: 900;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
+      opacity: 0.9;
     }
 
     .scores {
       display: flex;
-      gap: 10px;
+      gap: 12px;
     }
 
     .score-card {
-      min-width: 82px;
-      padding: 10px 13px;
-      border: 1px solid #304537;
-      border-radius: 14px;
-      background: #17241b;
+      min-width: 92px;
+      padding: 12px 16px;
+      border: 1.5px solid #70c85d40;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #1a2b1f 0%, #15231a 100%);
       text-align: right;
+      backdrop-filter: blur(10px);
+      transition: all 300ms ease;
+    }
+
+    .score-card:hover {
+      border-color: #70c85d80;
+      background: linear-gradient(135deg, #1f3426 0%, #1a2b1f 100%);
+      transform: translateY(-2px);
     }
 
     .score-card span {
       display: block;
-      color: #a4bc9a;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
+      color: #70c85d;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
+      opacity: 0.8;
     }
 
     .score-card strong {
-      font-size: 1.35rem;
+      font-size: 1.5rem;
       font-variant-numeric: tabular-nums;
+      color: #a9ed76;
+      display: block;
+      margin-top: 4px;
     }
 
     .board-wrap {
       position: relative;
       overflow: hidden;
-      border: 1px solid #385440;
-      border-radius: 20px;
-      background: #15231a;
-      box-shadow: 0 24px 70px #0007, 0 0 40px #77de6420;
+      border: 2px solid #70c85d60;
+      border-radius: 24px;
+      background: 
+        radial-gradient(circle at 20% 50%, #1a3d2a15 0%, transparent 50%),
+        linear-gradient(135deg, #0f1812 0%, #15231a 100%);
+      box-shadow: 
+        0 0 60px #70c85d20,
+        0 20px 60px #00000060,
+        inset 0 1px 0 #ffffff10;
+      transition: all 300ms ease;
+    }
+
+    .board-wrap:hover {
+      box-shadow: 
+        0 0 80px #70c85d30,
+        0 25px 70px #00000070,
+        inset 0 1px 0 #ffffff10;
     }
 
     canvas {
@@ -97,6 +129,7 @@
       width: 100%;
       height: auto;
       touch-action: none;
+      filter: drop-shadow(0 2px 8px #00000030);
     }
 
     .overlay {
@@ -105,45 +138,85 @@
       display: grid;
       place-content: center;
       padding: 24px;
-      background: #101812b8;
+      background: linear-gradient(135deg, #0a0e0dc0 0%, #0f1812e0 100%);
       text-align: center;
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(12px);
+      animation: fadeIn 300ms ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        backdrop-filter: blur(0px);
+      }
+      to {
+        opacity: 1;
+        backdrop-filter: blur(12px);
+      }
     }
 
     .overlay[hidden] { display: none; }
 
     .overlay h2 {
-      margin: 0 0 8px;
-      font-size: clamp(1.7rem, 6vw, 2.5rem);
-      letter-spacing: -0.05em;
+      margin: 0 0 12px;
+      font-size: clamp(1.9rem, 6vw, 2.8rem);
+      letter-spacing: -0.06em;
+      font-weight: 800;
+      background: linear-gradient(135deg, #a9ed76 0%, #70c85d 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
     .overlay p {
       max-width: 290px;
-      margin: 0 auto 18px;
+      margin: 0 auto 24px;
       color: #c1ceb9;
-      line-height: 1.5;
+      line-height: 1.6;
+      font-size: 0.95rem;
     }
 
     button {
       border: 0;
-      border-radius: 12px;
-      background: #a9ed76;
-      color: #152317;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #a9ed76 0%, #70c85d 100%);
+      color: #0a0e0d;
       font: inherit;
-      font-weight: 800;
+      font-weight: 900;
       cursor: pointer;
-      transition: transform 120ms ease, filter 120ms ease;
+      transition: all 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
       -webkit-tap-highlight-color: transparent;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px #70c85d40;
     }
 
-    button:hover { filter: brightness(1.08); }
-    button:active { transform: scale(0.96); }
-    button:focus-visible { outline: 3px solid #f0f5e9; outline-offset: 3px; }
+    button::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 0%, #ffffff20 100%);
+      opacity: 0;
+      transition: opacity 200ms ease;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px #70c85d60;
+    }
+
+    button:hover::before {
+      opacity: 1;
+    }
+
+    button:active { transform: scale(0.95); }
+    button:focus-visible { outline: 3px solid #a9ed76; outline-offset: 3px; }
 
     .primary {
-      min-height: 46px;
-      padding: 0 22px;
+      min-height: 50px;
+      padding: 0 32px;
+      font-size: 1.05rem;
+      letter-spacing: 0.05em;
     }
 
     .controls {
@@ -151,35 +224,53 @@
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      padding: 14px 2px 0;
-      color: #a4bc9a;
-      font-size: 0.84rem;
+      padding: 18px 2px 0;
+      color: #70c85d;
+      font-size: 0.88rem;
+      font-weight: 500;
     }
 
     .controls kbd {
       display: inline-block;
-      margin: 0 2px;
-      padding: 3px 6px;
-      border: 1px solid #405745;
-      border-radius: 5px;
-      background: #1b2b20;
-      color: #e7f2de;
+      margin: 0 3px;
+      padding: 4px 8px;
+      border: 1.5px solid #70c85d50;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #1a2b1f 0%, #15231a 100%);
+      color: #a9ed76;
       font: inherit;
-      font-size: 0.73rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      backdrop-filter: blur(10px);
+      transition: all 200ms ease;
+    }
+
+    .controls kbd:hover {
+      border-color: #70c85d80;
+      background: linear-gradient(135deg, #1f3426 0%, #1a2b1f 100%);
     }
 
     .mobile-controls {
       display: none;
-      width: 156px;
-      margin: 18px auto 0;
-      grid-template: repeat(2, 48px) / repeat(3, 48px);
-      gap: 6px;
+      width: 164px;
+      margin: 24px auto 0;
+      grid-template: repeat(2, 52px) / repeat(3, 52px);
+      gap: 8px;
     }
 
     .mobile-controls button {
-      background: #263d2b;
-      color: #d7edca;
-      font-size: 1.25rem;
+      background: linear-gradient(135deg, #263d2b 0%, #1f3426 100%);
+      color: #a9ed76;
+      font-size: 1.4rem;
+      border: 1.5px solid #70c85d40;
+      box-shadow: 0 8px 20px #00000040;
+      transition: all 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .mobile-controls button:hover {
+      border-color: #70c85d80;
+      box-shadow: 0 12px 30px #70c85d40;
     }
 
     .mobile-controls .up { grid-area: 1 / 2; }
@@ -218,7 +309,7 @@
       <canvas id="board" width="480" height="480" aria-label="Game area"></canvas>
       <div class="overlay" id="overlay">
         <h2 id="overlay-title">Ready?</h2>
-        <p id="overlay-copy">Collect the glowing fruit. Don't hit the walls or your tail.</p>
+        <p id="overlay-copy">Collect the delicious burgers. Don't hit the walls or your tail.</p>
         <button class="primary" id="start-button" type="button">Start game</button>
       </div>
     </section>
@@ -266,6 +357,9 @@
       let best = Number(localStorage.getItem("neon-garden-snake-best")) || 0;
       let state = "ready";
       let timer;
+      let particles = [];
+      let foodScale = 1;
+      let foodBounce = 0;
 
       bestLabel.textContent = best;
 
@@ -356,6 +450,8 @@
             bestLabel.textContent = best;
             localStorage.setItem("neon-garden-snake-best", best);
           }
+          foodScale = 1.3;
+          createParticles(food);
           placeFood();
         } else {
           snake.pop();
@@ -363,10 +459,27 @@
         draw();
       }
 
+      function createParticles(pos) {
+        for (let i = 0; i < 12; i++) {
+          const angle = (i / 12) * Math.PI * 2;
+          const speed = 2 + Math.random() * 3;
+          particles.push({
+            x: (pos.x + 0.5) * cellSize,
+            y: (pos.y + 0.5) * cellSize,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 1,
+            decay: 0.02 + Math.random() * 0.02,
+            size: 4 + Math.random() * 4
+          });
+        }
+      }
+
       function draw() {
-        ctx.fillStyle = "#15231a";
+        ctx.fillStyle = "#0f1812";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
+        // Draw subtle grid
         ctx.strokeStyle = "#ffffff08";
         ctx.lineWidth = 1;
         for (let i = 1; i < cells; i++) {
@@ -379,17 +492,119 @@
           ctx.stroke();
         }
 
-        const foodX = (food.x + 0.5) * cellSize;
-        const foodY = (food.y + 0.5) * cellSize;
-        ctx.shadowColor = "#ffb84d";
-        ctx.shadowBlur = 18;
-        ctx.fillStyle = "#ffb84d";
-        ctx.beginPath();
-        ctx.arc(foodX, foodY, cellSize * 0.32, 0, Math.PI * 2);
-        ctx.fill();
+        // Update and draw particles
+        particles = particles.filter(p => p.life > 0);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.life -= p.decay;
+          p.vy += 0.1; // gravity
+
+          ctx.fillStyle = `rgba(169, 237, 118, ${p.life * 0.6})`;
+          ctx.shadowColor = `rgba(112, 200, 93, ${p.life * 0.5})`;
+          ctx.shadowBlur = 10;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+          ctx.fill();
+        }
         ctx.shadowBlur = 0;
 
+        drawBurger();
         drawSnake();
+      }
+
+      function drawBurger() {
+        foodBounce = Math.sin(Date.now() * 0.003) * 2;
+        const foodX = (food.x + 0.5) * cellSize;
+        const foodY = (food.y + 0.5) * cellSize + foodBounce;
+        
+        ctx.save();
+        ctx.translate(foodX, foodY);
+        ctx.scale(foodScale, foodScale);
+        ctx.translate(-foodX, -foodY);
+        
+        // Shadow
+        ctx.shadowColor = "#d4a57460";
+        ctx.shadowBlur = 20;
+        
+        const burgerSize = cellSize * 0.32;
+        
+        // Top bun
+        ctx.fillStyle = "#d4a574";
+        ctx.beginPath();
+        ctx.ellipse(foodX, foodY - burgerSize * 0.42, burgerSize * 0.92, burgerSize * 0.52, 0, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Bun shine
+        ctx.fillStyle = "#e8c896";
+        ctx.beginPath();
+        ctx.ellipse(foodX - burgerSize * 0.3, foodY - burgerSize * 0.55, burgerSize * 0.35, burgerSize * 0.25, 0, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Sesame seeds
+        ctx.fillStyle = "#f5deb3";
+        for (let i = 0; i < 5; i++) {
+          const angle = (i / 5) * Math.PI * 1.3;
+          const seedX = foodX - burgerSize * 0.65 + (Math.cos(angle - Math.PI / 2) * burgerSize * 0.65);
+          const seedY = foodY - burgerSize * 0.68 + (Math.sin(angle - Math.PI / 2) * burgerSize * 0.35);
+          ctx.beginPath();
+          ctx.arc(seedX, seedY, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        
+        // Lettuce
+        ctx.fillStyle = "#90ee90";
+        ctx.beginPath();
+        ctx.ellipse(foodX, foodY - burgerSize * 0.08, burgerSize * 0.98, burgerSize * 0.38, 0, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Lettuce texture
+        ctx.strokeStyle = "#7acc7a";
+        ctx.lineWidth = 1;
+        ctx.globalAlpha = 0.4;
+        for (let i = 0; i < 3; i++) {
+          ctx.beginPath();
+          ctx.ellipse(foodX, foodY - burgerSize * 0.08, burgerSize * (0.95 - i * 0.15), burgerSize * (0.3 - i * 0.08), 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+        
+        // Patty
+        ctx.fillStyle = "#8b4513";
+        ctx.beginPath();
+        ctx.ellipse(foodX, foodY + burgerSize * 0.2, burgerSize * 0.93, burgerSize * 0.32, 0, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Patty shine
+        ctx.fillStyle = "#a0522d";
+        ctx.beginPath();
+        ctx.ellipse(foodX - burgerSize * 0.2, foodY + burgerSize * 0.08, burgerSize * 0.4, burgerSize * 0.15, 0, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Bottom bun
+        ctx.fillStyle = "#d4a574";
+        ctx.beginPath();
+        ctx.ellipse(foodX, foodY + burgerSize * 0.58, burgerSize * 0.92, burgerSize * 0.48, 0, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Bun shine
+        ctx.fillStyle = "#e8c896";
+        ctx.beginPath();
+        ctx.ellipse(foodX - burgerSize * 0.2, foodY + burgerSize * 0.68, burgerSize * 0.4, burgerSize * 0.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        
+        ctx.shadowBlur = 0;
+        
+        // Glow effect
+        ctx.shadowColor = "#d4a57480";
+        ctx.shadowBlur = 25;
+        ctx.strokeStyle = "#d4a57440";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(foodX, foodY + burgerSize * 0.08, burgerSize * 1.1, burgerSize * 0.9, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        
+        ctx.restore();
       }
 
       function drawSnake() {
@@ -399,10 +614,10 @@
         });
         const head = center(snake[0]);
         const tail = center(snake[snake.length - 1]);
-        const width = cellSize * 0.72;
+        const width = cellSize * 0.75;
         const body = ctx.createLinearGradient(head.x, head.y, tail.x, tail.y);
         body.addColorStop(0, "#a9ed76");
-        body.addColorStop(0.45, "#70c85d");
+        body.addColorStop(0.4, "#70c85d");
         body.addColorStop(1, "#478d4d");
 
         ctx.save();
@@ -410,8 +625,8 @@
         ctx.lineJoin = "round";
         ctx.strokeStyle = body;
         ctx.lineWidth = width;
-        ctx.shadowColor = "#8ee66a55";
-        ctx.shadowBlur = 8;
+        ctx.shadowColor = "#70c85d80";
+        ctx.shadowBlur = 15;
         ctx.beginPath();
         ctx.moveTo(head.x, head.y);
         for (let i = 1; i < snake.length - 1; i++) {
@@ -421,53 +636,83 @@
         if (snake.length > 1) ctx.stroke();
         ctx.shadowBlur = 0;
 
+        // Enhanced tail
         if (snake.length > 1) {
           const beforeTail = center(snake[snake.length - 2]);
           const angle = Math.atan2(tail.y - beforeTail.y, tail.x - beforeTail.x);
           ctx.save();
           ctx.translate(tail.x, tail.y);
           ctx.rotate(angle);
-          ctx.fillStyle = body;
+          
+          // Tail gradient
+          const tailGradient = ctx.createLinearGradient(-cellSize * 1.05, 0, 0, 0);
+          tailGradient.addColorStop(0, "#478d4d");
+          tailGradient.addColorStop(1, "#70c85d");
+          ctx.fillStyle = tailGradient;
+          
           ctx.beginPath();
-          ctx.moveTo(-cellSize * 1.05, -width * 0.48);
-          ctx.quadraticCurveTo(-cellSize * 0.42, -width * 0.35, 0, 0);
-          ctx.quadraticCurveTo(-cellSize * 0.42, width * 0.35, -cellSize * 1.05, width * 0.48);
+          ctx.moveTo(-cellSize * 1.05, -width * 0.5);
+          ctx.quadraticCurveTo(-cellSize * 0.4, -width * 0.35, 0, 0);
+          ctx.quadraticCurveTo(-cellSize * 0.4, width * 0.35, -cellSize * 1.05, width * 0.5);
           ctx.closePath();
           ctx.fill();
+          
           ctx.restore();
         }
 
+        // Enhanced head
         const angles = { right: 0, down: Math.PI / 2, left: Math.PI, up: -Math.PI / 2 };
         ctx.translate(head.x, head.y);
         ctx.rotate(angles[direction]);
+        
+        // Head glow
+        ctx.shadowColor = "#a9ed7680";
+        ctx.shadowBlur = 20;
         ctx.fillStyle = "#c8ff90";
         ctx.beginPath();
-        ctx.ellipse(0, 0, cellSize * 0.48, cellSize * 0.39, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, 0, cellSize * 0.5, cellSize * 0.41, 0, 0, Math.PI * 2);
         ctx.fill();
+        ctx.shadowBlur = 0;
 
+        // Eyes
         for (const side of [-1, 1]) {
-          const eyeX = cellSize * 0.14;
-          const eyeY = side * cellSize * 0.23;
+          const eyeX = cellSize * 0.16;
+          const eyeY = side * cellSize * 0.24;
+          
+          // Eye white
           ctx.fillStyle = "#f4ffe9";
+          ctx.shadowColor = "#00000040";
+          ctx.shadowBlur = 8;
           ctx.beginPath();
-          ctx.arc(eyeX, eyeY, cellSize * 0.105, 0, Math.PI * 2);
+          ctx.arc(eyeX, eyeY, cellSize * 0.11, 0, Math.PI * 2);
           ctx.fill();
+          
+          // Pupil
+          ctx.shadowBlur = 0;
           ctx.fillStyle = "#18351e";
           ctx.beginPath();
-          ctx.arc(eyeX + cellSize * 0.035, eyeY, cellSize * 0.055, 0, Math.PI * 2);
+          ctx.arc(eyeX + cellSize * 0.04, eyeY, cellSize * 0.058, 0, Math.PI * 2);
+          ctx.fill();
+          
+          // Eye shine
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.arc(eyeX + cellSize * 0.06, eyeY - cellSize * 0.03, cellSize * 0.025, 0, Math.PI * 2);
           ctx.fill();
         }
 
+        // Mouth
         ctx.strokeStyle = "#f17b83";
-        ctx.lineWidth = 1.8;
+        ctx.lineWidth = 2;
         ctx.lineCap = "round";
         ctx.beginPath();
-        ctx.moveTo(cellSize * 0.43, 0);
+        ctx.moveTo(cellSize * 0.44, 0);
         ctx.lineTo(cellSize * 0.72, 0);
-        ctx.lineTo(cellSize * 0.86, -cellSize * 0.11);
+        ctx.lineTo(cellSize * 0.86, -cellSize * 0.12);
         ctx.moveTo(cellSize * 0.72, 0);
-        ctx.lineTo(cellSize * 0.86, cellSize * 0.11);
+        ctx.lineTo(cellSize * 0.86, cellSize * 0.12);
         ctx.stroke();
+        
         ctx.shadowBlur = 0;
         ctx.restore();
       }
@@ -492,7 +737,7 @@
           clearInterval(timer);
           reset();
           state = "ready";
-          setOverlay("Ready?", "Collect the glowing fruit. Don't hit the walls or your tail.", "Start game");
+          setOverlay("Ready?", "Collect the delicious burgers. Don't hit the walls or your tail.", "Start game");
         }
       });
 
@@ -520,7 +765,17 @@
         touchStart = null;
       }, { passive: true });
 
+      // Smooth animation loop
+      function animate() {
+        if (particles.length > 0 || foodScale < 1) {
+          foodScale += (1 - foodScale) * 0.1; // Smooth scale back to 1
+          draw();
+        }
+        requestAnimationFrame(animate);
+      }
+
       reset();
+      animate();
     })();
   </script>
 </body>
