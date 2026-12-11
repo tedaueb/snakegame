@@ -16,6 +16,7 @@
 * { box-sizing: border-box; }
 
 html, body { margin: 0; min-height: 100%; }
+html { text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
 
 body {
   font-family: var(--ui);
@@ -29,17 +30,18 @@ body {
 button, input { font: inherit; }
 
 .app {
-  min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
   place-items: center;
-  padding: 28px 22px 32px;
+  padding: clamp(12px, 2.4vh, 28px) clamp(12px, 2vw, 22px) clamp(14px, 2.6vh, 32px);
+  overflow-x: hidden;
 }
 
 .layout {
   width: min(1080px, 100%);
   display: grid;
-  grid-template-columns: minmax(230px, 300px) minmax(0, 640px);
-  gap: 40px;
+  grid-template-columns: minmax(200px, 280px) minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 36px);
   align-items: center;
   justify-content: center;
 }
@@ -72,7 +74,7 @@ h1 {
   font-family: var(--display);
   font-weight: 560;
   font-style: italic;
-  font-size: clamp(3.5rem, 7vw, 5.1rem);
+  font-size: clamp(2.6rem, 5.4vh, 4.6rem);
   line-height: 0.84;
   letter-spacing: -0.045em;
   color: var(--cream);
@@ -206,7 +208,11 @@ kbd {
 
 .frame {
   position: relative;
-  width: min(640px, calc(100vw - 40px), calc(100vh - 120px));
+  width: min(640px, 100%, calc(100dvh - 48px));
+  height: auto;
+  max-height: calc(100dvh - 48px);
+  aspect-ratio: 1;
+  margin-inline: auto;
   padding: 12px;
   border-radius: 28px;
   background:
@@ -219,10 +225,13 @@ kbd {
 }
 
 canvas {
+  position: absolute;
+  inset: 12px;
   display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
+  width: calc(100% - 24px) !important;
+  height: calc(100% - 24px) !important;
+  max-width: calc(100% - 24px);
+  max-height: calc(100% - 24px);
   border-radius: 18px;
   background: #6a4128;
   touch-action: none;
@@ -346,10 +355,17 @@ canvas {
   to { opacity: 1; transform: none; }
 }
 
-@media (max-width: 920px) {
-  .layout { grid-template-columns: 1fr; gap: 22px; }
-  .frame { width: min(640px, calc(100vw - 36px), calc(100vh - 250px)); }
-  h1 { font-size: clamp(3rem, 12vw, 4.2rem); }
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; gap: 16px; }
+  .frame { width: min(560px, 100%, calc(100dvh - 300px)); }
+  h1 { font-size: clamp(2.3rem, 8vw, 3.4rem); }
+  .lede { margin: 10px 0 14px; }
+}
+
+@media (max-width: 980px) and (max-height: 780px) {
+  .lede, .hints, .mark-row { display: none; }
+  h1 { font-size: 1.8rem; margin-bottom: 8px; }
+  .frame { width: min(100%, calc(100dvh - 220px)); }
 }
 
 @media (pointer: coarse) {

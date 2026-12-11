@@ -59,8 +59,12 @@ def fail(message):
 def prepare_canvas():
     global ctx, dpr
     dpr = float(window.devicePixelRatio or 1)
+    if dpr < 1:
+        dpr = 1
     canvas.width = int(SIZE * dpr)
     canvas.height = int(SIZE * dpr)
+    canvas.style.width = "100%"
+    canvas.style.height = "100%"
     ctx = canvas.getContext("2d")
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     ctx.imageSmoothingEnabled = True
